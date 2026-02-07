@@ -1,0 +1,31 @@
+#python
+__pycache__/
+*.py[cod]
+*.pyo
+
+#virtual environment
+venv/
+env/
+.venv/
+
+#flask
+instance/
+.webassets-cache
+
+#environmental variables
+.env
+.env.*
+
+#database
+*.sqlite3
+
+#ide
+.vscode/
+.idea/
+
+#os files
+.DS_Store
+Thumbs.db
+
+#logs
+*.logs
