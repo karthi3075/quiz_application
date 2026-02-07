@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sub Topics</title>
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="/static/logo.jpg">
+</head>
+<body style="height:100vh; width:100%;">
+    {% if "username" in session %}
+    {%include "header.html"%}
+    <div class="d-flex justify-content-center" style="margin-top: 5rem;">
+        <div class="">
+            {%if length==0%}
+            <p class="text-danger mt-5">Quiz Not Available</p>
+            {%endif%}
+            {%for topic in sub_topics%}
+            <a href="/questions/{{main_topic}}/{{topic}}"  class="text-decoration-none mx-3">
+                <div class="buttons">{{topic}}</div>
+            </a>
+            {%endfor%}
+        </div>
+    </div>
+    {% else %}
+    {%include "not_login.html"%}
+    {%endif%}
+</body>
+<script src="/static/bootstrap.min.js"></script>
+</html>

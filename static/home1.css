@@ -1,0 +1,31 @@
+.buttons
+{
+    width:300px;
+    height:80px;
+    background-color:transparent;
+    color:black;
+    /* box-shadow: 0px 0px 5px 10px rgb(78,35,87); */
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    background: linear-gradient(45deg,orange,white,rgba(40, 214, 40, 0.692),rgba(196, 33, 33, 0.747),yellow,orange,rgba(60, 60, 224, 0.658),pink,rgb(80, 230, 80),aqua);
+    animation:nandha 5s linear infinite;
+    background-size: 600%;
+}
+
+body{
+    background-color: rgba(17, 29, 201, 0.61);
+}
+@keyframes nandha {
+    0%{
+        background-position: 0% 50%;
+    }
+    50%{
+        background-position: 100% 50%;
+    }
+    100%{
+        background-position: 0% 50%;
+    }
+}

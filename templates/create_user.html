@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <link rel="icon" href="/static/logo.jpg">
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <style>
+        @media(max-width:500px)
+        {
+            .card{
+                width:90%;
+            }
+        }
+        @media(min-width:500px)
+        {
+            .card{
+                width:75%;
+            }
+        }
+    </style>
+</head>
+<body style="height:100vh; background-color: rgba(17, 29, 201, 0.61);" class="d-flex justify-content-center align-items-center">
+    <div class="card p-4 shadow text-light" style="background-color: transparent;">
+        <form action="/check_otp" class="need_validation" method="post" novalidate>
+            <h1 class="text-center mb-4">User Register</h1>
+            <div class="row">
+                <div class="col-12 col-md-6 mt-3">
+                    <label for="f_name" class="form-label">First Name</label>
+                    <input type="text" id="f_name" value="{{inputs.get('first_name')}}" class="form-control" name="first_name" required>
+                    <div class="invalid-feedback">First name cannot be empty</div>
+                </div>
+                <div class="col-12 col-md-6 mt-3">
+                    <label for="l_name"  class="form-label">Last Name</label>
+                    <input type="text" id="l_name" value="{{inputs.get('last_name')}}" class="form-control" name="last_name">
+                </div>
+                <div class="col-12 col-md-6 mt-3">
+                    <form action="/value">
+                    <label for="email1"  class="form-label">Email</label>
+                    <input type="email" id="email1" value="{{inputs.get('email1')}}" class="form-control" name="email1" required>
+                    <div class="invalid-feedback">Enter valid email</div>
+                    <!-- <div class="input-group">
+                        <button class="btn btn-info" onclick="validate()">Get OTP</button>
+                    </div> -->
+                    </form>
+                </div>
+                <!-- <div class="col-12 col-md-6 mt-3">
+                    <label for="otp"  class="form-label">Enter OTP</label>
+                    <input type="text" id="otp" value="{{inputs.get('otp')}}" class="form-control" name="otp" required>
+                    <div class="invalid-feedback">please enter OTP</div>
+                </div> -->
+                <div class="col-12 col-md-6 mt-3">
+                    <label for="mobile_no"  class="form-label">Mobile Number (only 10 digits)</label>
+                    <input type="number" pattern="\d{10}" id="mobile_no" maxlength="10" minlength="10" value="{{inputs.get('mobile_no')}}" class="form-control" name="mobile_no" required>
+                    <div class="invalid-feedback">mobile number cannot be empty</div>
+                </div>
+                <div class="col-12 col-md-6 mt-3">
+                    <label for="password1"  class="form-label">Password</label>
+                    <input type="password" id="password1" value="{{inputs.get('password1')}}" class="form-control" name="password1" required>
+                    <div class="invalid-feedback">password cannot be empty</div>
+                </div>
+                <div class="col-12 col-md-6 mt-3">
+                    <label for="password2"  class="form-label">Re-password</label>
+                    <input type="password" id="password2" value="{{inputs.get('password2')}}" class="form-control" name="password2" required>
+                    <p class="text-danger form-text m-0">{{msg}}</p>
+                    <div class="invalid-feedback">re-password cannot be empty</div>
+                </div>
+                <div class="col-12 mt-3">
+                    <input type="submit" onclick="validate()" value="Register" class="btn btn-success col-12">
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+<script src="/static/validate.js"></script>
+</html>

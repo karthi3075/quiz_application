@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competition List</title>
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <!-- <link rel="stylesheet" href="/static/home.css"> -->
+     <link rel="stylesheet" href="/static/style.css">
+     <link rel="icon" href="/static/logo.jpg">
+</head>
+<body style="height:100vh; width:100%;">
+    {% if "admin" in session %}
+    {%include "header.html"%}
+    <div class="d-flex justify-content-center" style="margin-top:4rem;">
+        <div class="">
+            {%if length==0%}
+            <p class="text-danger"  >Competition Not Available</p>
+            {%endif%}
+            {%if status=="score"%}
+                {%for i in competitions%}
+                <a href="/competition_control/scores/{{i}}"  class="text-decoration-none mx-3">
+                    <div class="buttons">{{i}}</div>
+                </a>
+                {%endfor%}
+            {%else%}
+                {%for i in competitions%}
+                <a href="/competition_control/participaters/{{i}}"  class="text-decoration-none mx-3">
+                    <div class="buttons">{{i}}</div>
+                </a>
+                {%endfor%}
+            {%endif%}
+        </div>
+    </div>
+    {% else %}
+    {%include "not_login.html"%}
+    {%endif%}
+</body>
+<script src="/static/bootstrap.min.js"></script>
+</html>

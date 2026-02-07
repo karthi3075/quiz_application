@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Result</title>
+    <link rel="icon" href="/static/logo.jpg">
+</head>
+
+<body>
+    {% if "username" in session %}
+    {%include "header.html"%}
+    <div class="p-4">
+        <div class="d-flex justify-content-center align-items-center">
+            <div class="card p-3 mt-5 mb-5">
+                <p class="text-center text-danger">{{failed}}</p>
+                <h2 class="text-center">Your Score is</h2>
+                <h3 class="text-center">{{score}} out of {{total_questions}}</h3>
+                <h3 class="text-center">{{msg}} </h3>
+                <div class="mt-3">
+                    <a href="/topics" class="btn btn-info" style=" background-color: rgba(17, 29, 201, 0.61);">Try Another</a>
+                    <a href="{{url_for('home')}}" class="btn btn-info" style=" background-color: rgba(17, 29, 201, 0.61);">Back To Home</a>
+                </div>
+            </div>
+        </div>
+
+        {% for question in questions %}
+        <div style="flex-direction: column; color:white" class="d-flex mb-3">
+            <p class="mb-1">{{question.q_no}}.{{question.q}}</p>
+            {%for option in question.options%}
+            <div class="d-flex">
+                <input type="radio" class="me-2 form-check" name="{{question.q_no}}" id="" {% if form_input[question.q_no]==option%} checked
+                    {%else%} disabled{%endif%}>
+                    <label class="form-label">{{option}}) {{question.options[option]}}</label>
+            </div>
+            {%endfor%}
+            <!-- the below lines are used to display the result for the user -->
+            {% if question.q_no in form_input and form_input[question.q_no]==question["answer"]%}
+            <p>✅ correct answer</p>
+            {%else%}
+            <div>
+                <p class="my-1">❌ wrong answer</p>
+                <p>correct answer is: {{question["answer"]}}) {{question.options[question["answer"]]}}</p>
+            </div>
+
+            {%endif%}
+        </div>
+        {%endfor%}
+        {% else %}
+        {%include "not_login.html"%}
+        {%endif%}
+    </div>
+</body>
+<script src="/static/bootstrap.min.js"></script>
+</html>

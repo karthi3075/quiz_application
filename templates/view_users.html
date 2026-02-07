@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users</title>
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="/static/logo.jpg">
+</head>
+
+<body>
+    {% if "admin" in session %}
+    {%include "header.html"%}
+    <div class="table-responsive d-flex justify-content-center "style="margin-top:3rem;">
+        <table class="table table-bordered table-info table-hover table-striped  w-75 mt-5 text-center">
+            <tr>
+                <th colspan="5">Total Users: {{length}}</th>
+            </tr>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Mobile Number</th>
+                <th></th>
+            </tr>
+            {%if length==0%}
+            <tr>
+                <td colspan="5" class="text-danger">record not found</td>
+            </tr>
+            {%endif%}
+            {%for values in data%}
+            <tr>
+                <td>{{values[0]}}</td>
+                <td>{{values[1]}}</td>
+                <td>{{values[2]}}</td>
+                <td>{{values[3]}}</td>
+                <td><a href="/delete/{{values[2]}}" class="btn btn-danger">Delete</a></td>
+            </tr>
+            {%endfor%}
+        </table>
+    </div>
+    {% else %}
+    {%include "not_login.html"%}  
+    {%endif%}
+</body>
+<script src="/static/bootstrap.min.js"></script>
+</html>

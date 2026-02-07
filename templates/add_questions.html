@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./logo.jpg">
+    <title>Admin</title>
+    <link rel="icon" href="/static/logo.jpg">
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+</head>
+
+<body style=" background-color: rgba(17, 29, 201, 0.61);">
+    {% if "admin" in session %}
+    {%include "header.html"%}
+
+    <div style="margin-top:6rem;" class="d-flex justify-content-center align-items-center flex-column">
+        <div class="card card-body mb-5">
+            <h2 class="text-center">Add Question</h2>
+            <p class="form-text text-success text-center">{{success}}</p>
+            <p class="form-text text-danger text-center">{{failed}}</p>
+            <form action="/add_main_topic" class="need_validation1" method="post" novalidate>
+                <div class="row">
+                    <div class="col-12">
+                        <label for="main_topic" class="form-label">Create main topic</label>
+                        <div class="input-group rounded">
+                            <input type="text" name="main_topic" id="main_topic" class="form-control" required>
+                            <input type="submit" value="Add" class="btn btn-info" onclick="validate1()">
+                            <div class="invalid-feedback">Main Topic cannot be empty</div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <form action="/add_question_db" class="need_validation" method="post" enctype="multipart/form-data"
+                novalidate>
+                <div class="row">
+                    <div class="col-12 mt-3">
+                        <label for="title" class="form-label">Select main topic</label>
+                        <!-- <input type="text" name="title" class="form-control" required> -->
+                        <select name="main_topic" id="" class="form-select" required>
+                            <option value="">--select--</option>
+                            {%for topic in main_topics%}
+                                <option value="{{topic}}">{{topic}}</option>
+                            {%endfor%}
+                        </select>
+                        <div class="invalid-feedback">Please select any one topic</div>
+                    </div>
+                    <div class="col-12 col-md-6 mt-3">
+                        <!-- <label for="title" class="form-label">Create main topic</label>
+                    <input type="text" name="title" class="form-control" required>
+                    <div class="invalid-feedback">Title cannot be empty</div> -->
+                        <!-- <form action="/add_main_topic">
+                        <label for="title" class="form-label">Create main topic</label>
+                        <div class="input-group">
+                            <input type="text" name="title" id="" class="form-control" required>
+                            <input type="submit" value="Add" class="btn btn-success">
+                             <div class="invalid-feedback">Title cannot be empty</div>
+                        </div>
+                    </form> -->
+
+                    </div>
+                    <div class="col-12 mt-3">
+                        <label for="sub_topic" class="form-label">Enter sub topic</label>
+                        <input type="text" name="sub_topic" class="form-control" required>
+                        <div class="invalid-feedback">Title cannot be empty</div>
+                    </div>
+                    <div class="col-12 mt-3">
+                        <label for="file1" class="form-label">Upload Json File</label>
+                        <input type="file" accept=".json" name="file1" class="form-control" required>
+                        <div class="invalid-feedback">must select the file</div>
+                    </div>
+                    <div class="col-12 mt-3">
+                        <input type="submit" onclick="validate()" class="btn btn-success col-12">
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+    <div class="container text-light mt-5">
+        <h3>Note:</h3>
+        <p>The json file must contain questions like below format</p>
+        <p>
+        <pre>
+[
+    {
+        "q": "(questions?)",
+        "options": {
+            "a": "(option 1)",
+            "b": "(option 2)",
+            "c": "(option 3)",
+            "d": "(option 4)"
+        },
+        "answer": "(option of the answer like a)"
+    },
+    {(next question format)},
+    ...
+]</pre>
+        </p>
+        <p>replace () with your values</p>
+    </div>
+    {% else %}
+    {%include "not_login.html"%}
+    {%endif%}
+</body>
+<script src="/static/validate.js"></script>
+<script src="/static/bootstrap.min.js"></script>
+</html>

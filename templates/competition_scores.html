@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scores</title>
+    <link rel="icon" href="/static/logo.jpg">
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    {% if "admin" in session %}
+    {%include "header.html"%}
+    <div class="table-responsive d-flex justify-content-center " style="margin-top:3rem;">
+        <table class="table table-bordered table-info table-hover table-striped  w-75 mt-5 text-center">
+            <tr>
+                <th colspan="7">Total Records: {{length}}</th>
+            </tr>
+            <tr>
+                <th rowspan="2">Name</th>
+                <th rowspan="2">Email</th>
+                <th rowspan="2">Mobile</th>
+                <th colspan="3">Questions</th>
+                <th rowspan="2">Percentage</th>
+            </tr>
+            <tr>
+                <th>Total</th>
+                <th>Correct</th>
+                <th>Wrong</th>
+            </tr>
+            {%if length==0%}
+            <tr>
+                <td colspan="7" class="text-danger">record not found</td>
+            </tr>
+            {%endif%}
+            {%for values in data%}
+            <tr>
+                <td>{{values.name}}</td>
+                <td>{{values.email}}</td>
+                <td>{{values.mobile}}</td>
+                <td>{{values.total_questions}}</td>
+                <td>{{values.correct_answers}}</td>
+                <td>{{values.wrong_answers}}</td>
+                <td>{{values.percentage}}</td>
+            </tr>
+            {%endfor%}
+        </table>
+    </div>
+    {% else %}
+    {%include "not_login.html"%}  
+    {%endif%}
+</body>
+<script src="/static/bootstrap.min.js"></script>
+</html>

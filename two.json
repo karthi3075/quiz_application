@@ -1,0 +1,22 @@
+[
+    {
+        "q": "what does the input() function return by defalt?",
+        "options": {
+            "a": "int",
+            "b": "str",
+            "c": "float",
+            "d": "bool"
+        },
+        "answer": "b"
+    },
+    {
+        "q": "which of the following reads input from the user in python 3?",
+        "options": {
+            "a": "raw_input()",
+            "b": "scanf()",
+            "c": "input()",
+            "d": "gets()"
+        },
+        "answer": "c"
+    }
+]

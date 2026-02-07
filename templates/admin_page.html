@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Admin</title>
+    <link rel="icon" href="/static/logo.jpg">
+</head>
+
+<body>
+    {% if "admin" in session %}
+    {%include "header.html"%}
+    <div class="d-flex justify-content-center">
+        <div class=""  style="margin-top:3rem;">
+            <a href="/add_questions" class="text-decoration-none">
+                <div class="buttons mt-5">Add Questions</div>
+            </a>
+            <a href="/delete_questions_page" class="text-decoration-none">
+                <div class="buttons mt-4">Delete Questions</div>
+            </a>
+            <a href="/view_users" class="text-decoration-none">
+                <div class="buttons mt-4">View Users</div>
+            </a>
+             <a href="/view_scores" class="text-decoration-none">
+                <div class="buttons mt-4">View Scores</div>
+            </a>
+             <a href="/competition_control" class="text-decoration-none">
+                <div class="buttons mt-4 mb-5">Competition</div>
+            </a>
+            <!-- <a href="https://forms.gle/N2phyW9Hy6ZPwBSU9" class="text-decoration-none">
+                <div class="buttons mt-4 mb-5">Feedback</div>
+            </a> -->
+        </div>
+    </div>
+    {% else %}
+    {%include "not_login.html"%}
+    {%endif%}
+</body>
+<script src="/static/bootstrap.min.js"></script>
+</html>

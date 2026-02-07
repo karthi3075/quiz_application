@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="icon" href="/static/logo.jpg">
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body style="background-color: rgba(17, 29, 201, 0.61);">
+    {% if "username" in session %}
+    {%include "header.html"%}
+    <div style="display:flex;justify-content:center;margin-top:6rem;">
+        <div>
+            <a href="/topics"  class="text-decoration-none">
+                <div class="buttons">Start Quiz</div>
+            </a>
+            <a href="/score" class="text-decoration-none">
+                <div class="buttons mt-4">View Score</div>
+            </a>
+             <a href="/competitions" class="text-decoration-none">
+                <div class="buttons mt-4">Competions</div>
+            </a>
+             <a href="/competition_result_page" class="text-decoration-none">
+                <div class="buttons mt-4">Competions Results</div>
+            </a>
+            <a href="/leader_board" class="text-decoration-none">
+                <div class="buttons mt-4 mb-5">Competions Leader Board</div>
+            </a>
+            <!-- <a href="https://forms.gle/N2phyW9Hy6ZPwBSU9" class="text-decoration-none">
+                <div class="buttons mt-4 mb-5">Feedback</div>
+            </a> -->
+        </div>
+    </div>
+    {%else%}
+    {%include "not_login.html"%}
+    {%endif%}
+    <script src="/static/bootstrap.min.js"></script>
+</body>
+</html>

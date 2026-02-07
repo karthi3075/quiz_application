@@ -1,0 +1,292 @@
+[
+  {
+    "q": "Which statement is used to make a decision in Python?",
+    "options": {
+      "a": "for",
+      "b": "if",
+      "c": "while",
+      "d": "break"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which keyword is used when the if condition is false?",
+    "options": {
+      "a": "elseif",
+      "b": "else if",
+      "c": "else",
+      "d": "otherwise"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which keyword is used to check multiple conditions?",
+    "options": {
+      "a": "else",
+      "b": "elif",
+      "c": "ifelse",
+      "d": "switch"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which loop is used when the number of iterations is known?",
+    "options": {
+      "a": "while",
+      "b": "do-while",
+      "c": "for",
+      "d": "loop"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which loop runs while a condition is true?",
+    "options": {
+      "a": "for",
+      "b": "while",
+      "c": "if",
+      "d": "switch"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which keyword is used to stop a loop?",
+    "options": {
+      "a": "stop",
+      "b": "exit",
+      "c": "break",
+      "d": "end"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which keyword skips the current iteration of a loop?",
+    "options": {
+      "a": "pass",
+      "b": "skip",
+      "c": "continue",
+      "d": "break"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which keyword is used as a placeholder?",
+    "options": {
+      "a": "continue",
+      "b": "break",
+      "c": "pass",
+      "d": "null"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "What is the output of: for i in range(3): print(i)?",
+    "options": {
+      "a": "1 2 3",
+      "b": "0 1 2",
+      "c": "0 1 2 3",
+      "d": "1 2"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which function is used to generate a sequence of numbers?",
+    "options": {
+      "a": "list()",
+      "b": "range()",
+      "c": "sequence()",
+      "d": "loop()"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "What does range(1, 5) generate?",
+    "options": {
+      "a": "1 2 3 4",
+      "b": "1 2 3 4 5",
+      "c": "0 1 2 3 4",
+      "d": "0 1 2 3"
+    },
+    "answer": "a"
+  },
+  {
+    "q": "Which loop is best for iterating over a list?",
+    "options": {
+      "a": "while",
+      "b": "for",
+      "c": "do-while",
+      "d": "if"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which statement is used inside a loop but does nothing?",
+    "options": {
+      "a": "break",
+      "b": "continue",
+      "c": "pass",
+      "d": "skip"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "What will happen if the while condition is always True?",
+    "options": {
+      "a": "Syntax error",
+      "b": "Loop runs once",
+      "c": "Infinite loop",
+      "d": "Program stops"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which statement checks a condition before executing the loop body?",
+    "options": {
+      "a": "for",
+      "b": "while",
+      "c": "do-while",
+      "d": "repeat"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which of the following is NOT a looping statement?",
+    "options": {
+      "a": "for",
+      "b": "while",
+      "c": "if",
+      "d": "nested loop"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which keyword exits the loop permanently?",
+    "options": {
+      "a": "continue",
+      "b": "stop",
+      "c": "pass",
+      "d": "break"
+    },
+    "answer": "d"
+  },
+  {
+    "q": "What is the output of: if 5 > 2: print('Yes')?",
+    "options": {
+      "a": "No output",
+      "b": "Error",
+      "c": "Yes",
+      "d": "True"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which control statement does nothing when executed?",
+    "options": {
+      "a": "break",
+      "b": "continue",
+      "c": "pass",
+      "d": "exit"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which of the following supports nested conditions?",
+    "options": {
+      "a": "if",
+      "b": "if-else",
+      "c": "if-elif-else",
+      "d": "all of the above"
+    },
+    "answer": "d"
+  },
+  {
+    "q": "What will be the output of: for i in range(1, 4): print(i, end=' ')?",
+    "options": {
+      "a": "1 2 3",
+      "b": "0 1 2",
+      "c": "1 2 3 4",
+      "d": "Error"
+    },
+    "answer": "a"
+  },
+  {
+    "q": "Which keyword is used to test multiple conditions sequentially?",
+    "options": {
+      "a": "if",
+      "b": "else",
+      "c": "elif",
+      "d": "switch"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which loop can be converted into an infinite loop easily?",
+    "options": {
+      "a": "for",
+      "b": "while",
+      "c": "both for and while",
+      "d": "if"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which statement is executed when no condition is true?",
+    "options": {
+      "a": "if",
+      "b": "elif",
+      "c": "else",
+      "d": "pass"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "What is the output of: for i in range(0): print(i)?",
+    "options": {
+      "a": "0",
+      "b": "Nothing",
+      "c": "Error",
+      "d": "None"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which keyword is used to terminate the current iteration only?",
+    "options": {
+      "a": "break",
+      "b": "exit",
+      "c": "pass",
+      "d": "continue"
+    },
+    "answer": "d"
+  },
+  {
+    "q": "Which loop is preferred when condition depends on user input?",
+    "options": {
+      "a": "for",
+      "b": "while",
+      "c": "if",
+      "d": "switch"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "What does a nested loop mean?",
+    "options": {
+      "a": "Loop inside if",
+      "b": "Loop inside another loop",
+      "c": "If inside loop",
+      "d": "Else inside if"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which statement controls program execution flow?",
+    "options": {
+      "a": "input",
+      "b": "print",
+      "c": "control statements",
+      "d": "variables"
+    },
+    "answer": "c"
+  }
+]

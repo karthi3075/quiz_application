@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <!-- <link rel="stylesheet" href="/static/home.css"> -->
+     <link rel="stylesheet" href="/static/style.css">
+    <title>Competition</title>
+    <link rel="icon" href="/static/logo.jpg">
+</head>
+
+<body>
+    {% if "admin" in session %}
+    {%include "header.html"%}
+    <div style="margin-top:6rem;" class="d-flex justify-content-center">
+        <div class="">
+            <a href="/leader_board" class="text-decoration-none">
+                <div class="buttons">Leader Board</div>
+            </a>
+            <a href="/competition_control/create" class="text-decoration-none">
+                <div class="buttons mt-4">Create Competition</div>
+            </a>
+            <a href="/competition_control/view" class="text-decoration-none">
+                <div class="buttons mt-4">View Competition</div>
+            </a>
+            <a href="/competition_control/competition_list" class="text-decoration-none">
+                <div class="buttons mt-4">View Participaters</div>
+            </a>
+             <a href="/competition_control/scores" class="text-decoration-none">
+                <div class="buttons mt-4 mb-5">View Scores</div>
+            </a>
+            
+        </div>
+    </div>
+    {% else %}
+    {%include "not_login.html"%}
+    {%endif%}
+</body>
+<script src="/static/bootstrap.min.js"></script>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compeitions</title>
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <!-- <link rel="stylesheet" href="/static/home.css"> -->
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="/static/logo.jpg">
+</head>
+
+<body>
+    {% if "username" in session %}
+    {%include "header.html"%}
+    {%if length<1%}
+    <p class="text-danger text-center" style="margin-top: 8rem;">No Compeition Available</p>
+    {%endif%}
+    <form action="">
+        <div class="p-3" style="margin-top: 5rem;">
+            <div class="row">
+                {%for competition in data%}
+                <div class="col-12 col-md-3 mb-3">
+                    <div class="card" style="line-height: 0.7;">
+                        <div class="card-body">
+                            <p class="text-center"><b>{{competition.name}}</b></p>
+                            <p>Topic: {{competition.topic}}</p>
+                            <p><u>Registration:</u></p>
+                            <div class="text-center">
+                                <p>{{competition.registration_start.strftime("%d-%m-%Y %I:%M %p")}}</p>
+                                <p>To</p>
+                                <p>{{competition.registration_end.strftime("%d-%m-%Y %I:%M %p")}}</p>
+                            </div>
+
+                           <p><u>Participation:</u></p>
+                            <div class="text-center">
+                                <p>{{competition.competition_start.strftime("%d-%m-%Y %I:%M %p")}}</p>
+                                <p>To</p>
+                                <p>{{competition.competition_end.strftime("%d-%m-%Y %I:%M %p")}}</p>
+                            </div>
+                            <p>duration: {{competition.competition_duration}} Minutes</p>
+                            <p>number of questions: {{competition.number_of_questions}}</p>
+
+                        
+                            {%if(competition.registration_start<=date and competition.registration_end>=date and not
+                                competition.registered)%}
+                                <a type="submit" href="/competition_register/{{competition.name}}"
+                                    class="btn btn-info col-12">Register</a>
+                                {%elif(competition.competition_start<=date and competition.competition_end>=date and
+                                    competition.registered and not competition.completed)%}
+                                    <a type="submit" href="/competition_questions/{{competition.name}}"
+                                        class="btn btn-info col-12">Participate</a>
+                                    {%elif(competition.completed)%}
+                                    <a type="submit" href="" class="btn btn-info col-12 disabled">Completed</a>
+                                    {%elif(competition.competition_end<date)%} <a type="submit" href=""
+                                        class="btn btn-info col-12 disabled">Closed</a>
+                                        {%elif(competition.registration_start>date)%}
+                                        <a type="submit" href="" class="btn btn-info col-12 disabled">Comming soon</a>
+                                        {%elif(competition.registered)%}
+                                        <a type="submit" href="" class="btn btn-info col-12 disabled">Registered</a>
+                                        {%else%}
+                                        <a type="submit" href="" class="btn btn-info col-12 disabled">Registeration
+                                            closed</a>
+                                        {%endif%}
+                        </div>
+                    </div>
+                </div>
+                {%endfor%}
+            </div>
+        </div>
+    </form>
+    {% else %}
+    {%include "not_login.html"%}
+    {%endif%}
+</body>
+<script src="/static/bootstrap.min.js"></script>
+</html>

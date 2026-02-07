@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leader Board</title>
+    <link rel="icon" href="/static/logo.jpg">
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    {% if "admin" or "user" in session %}
+    {%include "header.html"%}
+    <div class="table-responsive d-flex justify-content-center" style="margin-top:3rem;">
+        <table class="table table-bordered table-info table-hover table-striped  w-75 mt-5 text-center">
+            <tr>
+                <th colspan="3">Total Records: {{length}}</th>
+            </tr>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Score</th>
+            </tr>
+            {%if length==0%}
+            <tr>
+                <td colspan="3" class="text-danger">record not found</td>
+            </tr>
+            {%endif%}
+            {%for values in data%}
+            <tr>
+                <td>{{values.name}}</td>
+                <td>{{values.email}}</td>
+                <td>{{values.score}}</td>
+            </tr>
+            {%endfor%}
+        </table>
+    </div>
+    {% else %}
+    {%include "not_login.html"%}  
+    {%endif%}
+</body>
+<script src="/static/bootstrap.min.js"></script>
+</html>

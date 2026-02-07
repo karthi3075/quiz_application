@@ -1,0 +1,292 @@
+[
+  {
+    "q": "Which of the following is a valid Python variable name?",
+    "options": {
+      "a": "1name",
+      "b": "name_1",
+      "c": "name-1",
+      "d": "@name"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which keyword is used to display output in Python?",
+    "options": {
+      "a": "echo",
+      "b": "print",
+      "c": "show",
+      "d": "output"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "What is the default data type of input() in Python?",
+    "options": {
+      "a": "int",
+      "b": "float",
+      "c": "string",
+      "d": "boolean"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which symbol is used for comments in Python?",
+    "options": {
+      "a": "//",
+      "b": "/* */",
+      "c": "#",
+      "d": "<!-- -->"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which data type is used to store True or False?",
+    "options": {
+      "a": "int",
+      "b": "bool",
+      "c": "str",
+      "d": "float"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "What is the output of: print(type(10))?",
+    "options": {
+      "a": "<class 'float'>",
+      "b": "<class 'str'>",
+      "c": "<class 'int'>",
+      "d": "<class 'bool'>"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which operator is used for exponentiation?",
+    "options": {
+      "a": "^",
+      "b": "**",
+      "c": "//",
+      "d": "%"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which of the following is a Python keyword?",
+    "options": {
+      "a": "define",
+      "b": "function",
+      "c": "def",
+      "d": "func"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "What is the result of 10 // 3?",
+    "options": {
+      "a": "3.33",
+      "b": "3",
+      "c": "4",
+      "d": "Error"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which function converts a value to integer?",
+    "options": {
+      "a": "str()",
+      "b": "float()",
+      "c": "int()",
+      "d": "bool()"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which of these is NOT a Python data type?",
+    "options": {
+      "a": "list",
+      "b": "tuple",
+      "c": "array",
+      "d": "set"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "What is the output of: print(5 % 2)?",
+    "options": {
+      "a": "2",
+      "b": "2.5",
+      "c": "1",
+      "d": "0"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which statement is used to take input from the user?",
+    "options": {
+      "a": "scanf()",
+      "b": "input()",
+      "c": "read()",
+      "d": "get()"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Python is a ______ language.",
+    "options": {
+      "a": "compiled",
+      "b": "machine",
+      "c": "assembly",
+      "d": "interpreted"
+    },
+    "answer": "d"
+  },
+  {
+    "q": "What is the correct file extension for Python files?",
+    "options": {
+      "a": ".pt",
+      "b": ".pyt",
+      "c": ".py",
+      "d": ".python"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which function is used to find the length of a string?",
+    "options": {
+      "a": "size()",
+      "b": "length()",
+      "c": "len()",
+      "d": "count()"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "What will print(type(3.14)) output?",
+    "options": {
+      "a": "<class 'int'>",
+      "b": "<class 'float'>",
+      "c": "<class 'str'>",
+      "d": "<class 'double'>"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which of the following is used for multiple assignment?",
+    "options": {
+      "a": "a=b=c=5",
+      "b": "a==b==c",
+      "c": "a:=b:=c",
+      "d": "a,b,c==5"
+    },
+    "answer": "a"
+  },
+  {
+    "q": "What is the output of: print('Hello' + 'World')?",
+    "options": {
+      "a": "Hello World",
+      "b": "HelloWorld",
+      "c": "Hello+World",
+      "d": "Error"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which operator checks equality?",
+    "options": {
+      "a": "=",
+      "b": "!=",
+      "c": "==",
+      "d": "<>"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which function is used to get user input as integer?",
+    "options": {
+      "a": "input()",
+      "b": "int(input())",
+      "c": "float(input())",
+      "d": "str(input())"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which statement ends a Python program?",
+    "options": {
+      "a": "stop",
+      "b": "exit",
+      "c": "end",
+      "d": "No special statement needed"
+    },
+    "answer": "d"
+  },
+  {
+    "q": "Which keyword is used to delete a variable?",
+    "options": {
+      "a": "remove",
+      "b": "del",
+      "c": "delete",
+      "d": "clear"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "What is the output of: print(bool(0))?",
+    "options": {
+      "a": "True",
+      "b": "False",
+      "c": "0",
+      "d": "Error"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which symbol is used for floor division?",
+    "options": {
+      "a": "/",
+      "b": "//",
+      "c": "%",
+      "d": "**"
+    },
+    "answer": "b"
+  },
+  {
+    "q": "Which function shows all keywords in Python?",
+    "options": {
+      "a": "help()",
+      "b": "keyword.list()",
+      "c": "keywords()",
+      "d": "dir()"
+    },
+    "answer": "d"
+  },
+  {
+    "q": "Which data type stores text?",
+    "options": {
+      "a": "int",
+      "b": "float",
+      "c": "str",
+      "d": "bool"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "Which operator is used for logical AND?",
+    "options": {
+      "a": "&",
+      "b": "&&",
+      "c": "and",
+      "d": "AND"
+    },
+    "answer": "c"
+  },
+  {
+    "q": "What is the output of: print(type(True))?",
+    "options": {
+      "a": "<class 'bool'>",
+      "b": "<class 'int'>",
+      "c": "<class 'str'>",
+      "d": "<class 'float'>"
+    },
+    "answer": "a"
+  }
+]

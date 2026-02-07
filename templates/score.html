@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scores</title>
+    <link rel="icon" href="/static/logo.jpg">
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+</head>
+    
+<body style="background-color: rgba(17, 29, 201, 0.61);">
+    {% if "username" in session %}
+    {%include "header.html"%}
+    <div class="table-responsive d-flex justify-content-center " style="margin-top:3rem;">
+        <table class="table table-bordered table-hover table-striped table-info  w-75 mt-5 text-center">
+            <tr>
+                <th>Main Topic</th>
+                <th>Sub Topic</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Score</th>
+                <th>Number Of questions</th>
+            </tr>
+            {%if length==0%}
+            <tr>
+                <td colspan="6" class="text-danger">record not found</td>
+            </tr>
+            {%endif%}
+            {%for values in data%}
+            <tr>
+                <td>{{values.main_topic}}</td>
+                <td>{{values.sub_topic}}</td>
+                <td>{{values.date}}</td>
+                <td>{{values.time}}</td>
+                <td>{{values.score}}</td>
+                <td>{{values.number_of_questions}}</td>
+            </tr>
+            {%endfor%}
+        </table>
+    </div>
+    {% else %}
+    {%include "not_login.html"%}  
+    {%endif%}
+</body>
+<script src="/static/bootstrap.min.js"></script>
+</html>

@@ -1,0 +1,102 @@
+[
+    {
+        "q": "what does the input() function return by defalt?",
+        "options": {
+            "a": "int",
+            "b": "str",
+            "c": "float",
+            "d": "bool"
+        },
+        "answer": "b"
+    },
+    {
+        "q": "which of the following reads input from the user in python 3?",
+        "options": {
+            "a": "raw_input()",
+            "b": "scanf()",
+            "c": "input()",
+            "d": "gets()"
+        },
+        "answer": "c"
+    },
+    {
+        "q": "To convert a user input into an integer, which is correct?",
+        "options": {
+            "a": "int(input())",
+            "b": "input(int())",
+            "c": "input(int)",
+            "d": "int.input()"
+        },
+        "answer": "a"
+    },
+    {
+        "q": "what will print(\"Hello\",\"World\") output?",
+        "options": {
+            "a": "HelloWorld",
+            "b": "Hello,World",
+            "c": "Hello World",
+            "d": "Error"
+        },
+        "answer": "c"
+    },
+    {
+        "q": "Which argument of print() changes the text ending?",
+        "options": {
+            "a": "sep",
+            "b": "end",
+            "c": "finish",
+            "d": "stop"
+        },
+        "answer": "b"
+    },
+    {
+        "q": "What is the default value of end in print()?",
+        "options": {
+            "a": "\\n",
+            "b": "space",
+            "c": "None",
+            "d": "Tab"
+        },
+        "answer": "a"
+    },
+    {
+        "q": "What will print(\"Python\",\"is\",\"fun\",sep=\"-\") output?",
+        "options": {
+            "a": "Python-is-fun",
+            "b": "Python is fun",
+            "c": "Python,is,fun",
+            "d": "Error"
+        },
+        "answer": "a"
+    },
+    {
+        "q": "How do you display a variable x without space after text?",
+        "options": {
+            "a": "print(\"Value=\",x,end=\"\")",
+            "b": "print(\"Value\"+x)",
+            "c": "print(\"Value\",x,sep=\"\")",
+            "d": "Both a and c"
+        },
+        "answer": "d"
+    },
+    {
+        "q": "Which one is NOT a valid keyword argument for print()?",
+        "options": {
+            "a": "sep",
+            "b": "end",
+            "c": "flush",
+            "d": "newline"
+        },
+        "answer": "d"
+    },
+    {
+        "q": "What will happen if you use input() without any variable to store it?",
+        "options": {
+            "a": "The input will be taken and discarded",
+            "b": "The input will cause an error",
+            "c": "The input will store in _.",
+            "d": "It will append to a list automatically."
+        },
+        "answer": "a"
+    }
+]

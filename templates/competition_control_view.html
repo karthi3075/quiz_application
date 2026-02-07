@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competition List</title>
+    <link rel="icon" href="/static/logo.jpg">
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    {% if "admin" in session %}
+    {%include "header.html"%}
+    <div class="table-responsive d-flex justify-content-center" style="margin-top: 3rem;">
+        <table class="table table-bordered table-info table-hover table-striped  w-75 mt-5 text-center">
+            <tr>
+                <th colspan="8">Total Competions: {{length}}</th>
+            </tr>
+            <tr class="text-align">
+                <th rowspan="2">Name</th>
+                <th rowspan="2">Topic</th>
+                <th colspan="2">Registration</th>
+                <th colspan="2">Competition</th>
+                <th rowspan="2">Duration</th>
+                <th rowspan="2">Delete</th>
+            </tr>
+            <tr>
+                <th>Start</th>
+                <th>End</th>
+                <th>Start</th>
+                <th>End</th>
+            </tr>
+            {%if length==0%}
+            <tr>
+                <td colspan="8" class="text-danger">record not found</td>
+            </tr>
+            {%endif%}
+            {%for values in data%}
+            <tr>
+                <td>{{values.name}}</td>
+                <td>{{values.topic}}</td>
+                <td>{{values.registration_start.strftime("%Y-%m-%d %I:%M %p")}}</td>
+                <td>{{values.registration_end.strftime("%Y-%m-%d %I:%M %p")}}</td>
+                <td>{{values.competition_start.strftime("%Y-%m-%d %I:%M %p")}}</td>
+                <td>{{values.competition_end.strftime("%Y-%m-%d %I:%M %p")}}</td>
+                <td>{{values.competition_duration}}</td>
+                <td><a href="/competition_control/delete/{{values.name}}" class="btn btn-danger">Delete</a></td>
+            </tr>
+            {%endfor%}
+        </table>
+    </div>
+    {% else %}
+    {%include "not_login.html"%}  
+    {%endif%}
+</body>
+<script src="/static/bootstrap.min.js"></script>
+</html>

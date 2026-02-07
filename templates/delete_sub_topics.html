@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="/static/logo.jpg">
+    <!-- <link rel="stylesheet" href="/static/home.css"> -->
+    <title>Topics</title>
+</head>
+
+<body>
+    {% if "admin" in session %}
+    {%include "header.html"%}
+    <div class="table-responsive d-flex justify-content-center " style="margin-top:3rem;">
+        <table class="table table-info table-bordered table-hover table-striped  w-75 mt-5 text-center">
+            <tr>
+                <th>Main Topics</th>
+                <th>Operation</th>
+            </tr>
+            {%if length==0%}
+            <tr>
+                <td colspan="3" class="text-danger">record not found</td>
+            </tr>
+            {%endif%}
+            {%for topic in sub_topics%}
+            <tr>
+                <td>{{topic}}</td>
+                <td><a href="/delete/questions/{{main_topic}}/{{topic}}" class="btn btn-danger">Delete</a></td>
+            </tr>
+            {%endfor%}
+        </table>
+    </div>
+    {% else %}
+    {%include "not_login.html"%}
+    {%endif%}
+</body>
+<script src="/static/bootstrap.min.js"></script>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/static/bootstrap.min.css">
+        <link rel="icon" href="/static/logo.jpg">
+        <title>Login</title>
+        <style>
+            body{
+                overflow: hidden;
+            }
+            @media (max-width:500px) {
+                body{
+                    position: fixed;
+                }
+            }
+           
+        </style>
+    </head>
+    <body class="bg-primary">
+        <div style="height:95vh" class="d-flex justify-content-center align-items-center row">    
+            <form class="card p-3 col-md-4 col-10 need_validation text-dark shadow" action="/validate1" id="form1" method="post" novalidate>
+                <h1 class="text-center mb-4">LOGIN</h1>
+                <div class="btn-group mb-3">
+                    <button id="btn1" onmouseover="btn1_clicked(event)" onclick="btn1_clicked(event)" class="btn btn-outline-primary active" style="outline-color: black;">User</button>
+                    <button id="btn2" onmouseover="btn2_clicked(event)" onclick="btn2_clicked(event)" class="btn btn-outline-primary">Admin</button>
+                </div>
+                <p class="text-center text-danger" id="msg">{{msg}}</p>
+                <p class="text-center text-danger" id="msg">{{change}}</p>
+
+                <div class="row">
+                    <div class="col-12">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="username" class="form-control" style="border:2px solid black;" required>
+                        <div class="invalid-feedback">please enter valid email</div>
+                    </div>
+                    <div class="col-12 mt-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" id="" class="form-control" style="border:2px solid black;" required>
+                        <div class="invalid-feedback">password cannot be empty</div>
+                    </div>
+                    <div class="col-12 mt-3">
+                        <input type="submit" onclick="validate()" value="Login" class="btn btn-success col-12">
+                    </div>
+                </div>
+                <a href="/create_user" id="create_account" class="text-decoration-none mt-3 text-info">I dont have an account</a>
+                <a href="/forget_password/user" id="forget_password" class="text-decoration-none mt-3 text-info">forgot password</a>
+            </form>
+        </div>
+    </body>
+    <script src="/static/login.js"></script>
+    <script src="/static/validate.js"></script>
+</html>

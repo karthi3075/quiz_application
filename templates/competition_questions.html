@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <title>Question</title>
+    <link rel="icon" href="/static/logo.jpg">
+</head>
+
+<body>
+    {% if "username" in session %}
+    {%include "header.html"%}
+    <div class="p-4" style="margin-top:3rem;">
+        <div class="d-flex justify-content-end fixed">
+            <div id="minutes">{{duration}}</div>:<div id="seconds">00</div>
+        </div>
+        <form action="/competition_result_validation/{{competition_name}}" method="post" id="quiz_form">
+            {% for question in questions %}
+            <div style="flex-direction: column;" class="d-flex mb-3">
+                <p class="mb-1">{{question.q_no}}.{{question.q}}</p>
+                {%for option in question.options%}
+                <div class="d-flex">
+                    <input type="radio" name="{{question.q_no}}" class="form-check me-2"
+                        id="{{question.q_no}}{{option}}" value="{{option}}"><label class="form-label"
+                        for="{{question.q_no}}{{option}}">{{option}}) {{question.options[option]}}</label>
+                </div>
+                {%endfor%}
+            </div>
+            {%endfor%}
+            <div id="total_questions" hidden>{{total_questions}}</div>
+            <input type="submit" value="submit" onclick="question_validation(event)" class="btn btn-success">
+        </form>
+        {% else %}
+        {%include "not_login.html"%}
+        {%endif%}
+    </div>
+</body>
+<script src="/static/validate_questions.js"></script>
+<script src="/static/timer.js"></script>
+<script src="/static/bootstrap.min.js"></script>
+</html>

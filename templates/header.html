@@ -1,0 +1,43 @@
+<!-- <div style="height:50px;background-color: rgba(17, 29, 201,0.692);" class="w-100 text-light d-flex align-items-center px-3 sticky-top">
+    <img src="/static/logo.jpg" style="height:45px; margin-right:10px" alt="">
+    <h3 class="me-3">Welcome</h3>
+    {% if "username" in session%}
+    <h4>{{session["username"]}}</h4>
+    {%endif%}
+    {% if "admin" in session%}
+    <h4>{{session["admin"]}}</h4>
+    {%endif%}
+    <a href="/logout" class="ms-auto text-decoration-none text-light">logout</a>
+</div> -->
+<nav class="navbar navbar-expand-lg fixed-top" style="background-color: rgba(17, 29, 201,0.692);">
+    <div class="container-fluid">
+        <a href="#" class="navbar-brand d-flex align-items-center gap-3">
+            <img src="/static/logo.jpg" height="40" alt="" class="d-inline-block align-text-top">
+            <span class="text-white">Welcome 
+            {% if "username" in session%}
+            {{session["username"][0:5]}}xxxx
+            {%endif%}
+            {% if "admin" in session%}
+            {{session["admin"][0:5]}}xxxx 
+            {%endif%}</span>
+        </a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#content">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="content" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    {% if "username" in session%}
+                    <a href="/change_password/user" class="nav-link text-white">change password</a>
+                    {%endif%}
+                    {% if "admin" in session%}
+                     <a href="/change_password/admin" class="nav-link text-white">change password</a>
+                    {%endif%}
+                </li>
+                <li class="nav-item">
+                    <a href="/logout" class="nav-link text-white">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
